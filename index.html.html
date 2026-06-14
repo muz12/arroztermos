@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Termos de Serviço — Bot Discord</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:        #0d0f14;
+      --surface:   #13161e;
+      --border:    #1e2330;
+      --accent:    #5865F2;
+      --accent-dim:#3b4399;
+      --text:      #c9cdd8;
+      --muted:     #5a5f73;
+      --heading:   #edf0f8;
+      --tag-bg:    #1a1d2e;
+      --warn-bg:   #1e1a0e;
+      --warn-border:#7a6000;
+      --warn-accent:#f0b429;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      line-height: 1.75;
+      min-height: 100vh;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 80px 24px 64px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 50% 0%, #5865f226 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: var(--tag-bg);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(28px, 5vw, 48px);
+      font-weight: 700;
+      color: var(--heading);
+      line-height: 1.15;
+      letter-spacing: -.02em;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 span { color: var(--accent); }
+    .hero p { color: var(--muted); font-size: 14px; max-width: 420px; margin: 0 auto; }
+
+    .container {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 56px 24px 96px;
+    }
+
+    .section { margin-bottom: 48px; }
+
+    .section-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .section h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--heading);
+      margin-bottom: 14px;
+    }
+
+    .section p { color: var(--text); margin-bottom: 12px; }
+    .section p:last-child { margin-bottom: 0; }
+
+    .divider { border: none; border-top: 1px solid var(--border); margin: 48px 0; }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .card-icon { font-size: 22px; margin-bottom: 10px; }
+
+    .card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--heading);
+      margin-bottom: 6px;
+    }
+
+    .card p { font-size: 13px; color: var(--muted); line-height: 1.6; margin: 0; }
+
+    .highlight {
+      background: var(--tag-bg);
+      border: 1px solid var(--accent-dim);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 16px 20px;
+      font-size: 14px;
+      color: var(--text);
+      margin-top: 16px;
+    }
+
+    .warning {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-left: 3px solid var(--warn-accent);
+      border-radius: 8px;
+      padding: 16px 20px;
+      font-size: 14px;
+      color: var(--text);
+      margin-top: 16px;
+    }
+
+    .list {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .list-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .list-item-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 32px 24px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    footer strong { color: var(--accent); }
+
+    @media (max-width: 500px) {
+      .cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-tag">Documento Legal</div>
+    <h1>Termos de <span>Serviço</span></h1>
+    <p>Última atualização: Junho de 2026</p>
+  </header>
+
+  <main class="container">
+
+    <!-- 1. ACEITAÇÃO -->
+    <section class="section">
+      <div class="section-label">01 — Aceitação</div>
+      <h2>Ao usar o bot, aceitas estes termos</h2>
+      <p>
+        Ao adicionar ou interagir com este Bot de Discord num servidor, confirmas que leste, compreendeste
+        e concordas com os presentes Termos de Serviço.
+      </p>
+      <p>
+        Este bot é desenvolvido e mantido por <strong style="color:var(--heading)">gomezzz</strong>
+        (Discord: <strong style="color:var(--accent)">gomezzz#9093</strong>). Caso não concordes com
+        algum dos termos, deves deixar de utilizar o bot imediatamente.
+      </p>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- 2. USO PERMITIDO -->
+    <section class="section">
+      <div class="section-label">02 — Uso Permitido</div>
+      <h2>Como podes usar o bot</h2>
+      <p>O bot pode ser utilizado livremente em qualquer servidor de Discord, desde que o seu uso respeite:</p>
+
+      <div class="list">
+        <div class="list-item">
+          <div class="list-item-icon">✅</div>
+          <span>Os <strong>Termos de Serviço do Discord</strong> (discord.com/terms)</span>
+        </div>
+        <div class="list-item">
+          <div class="list-item-icon">✅</div>
+          <span>As <strong>regras do servidor</strong> onde o bot está inserido</span>
+        </div>
+        <div class="list-item">
+          <div class="list-item-icon">✅</div>
+          <span>As leis aplicáveis no país do utilizador</span>
+        </div>
+        <div class="list-item">
+          <div class="list-item-icon">✅</div>
+          <span>O uso honesto e não malicioso das funcionalidades disponíveis</span>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- 3. USO PROIBIDO -->
+    <section class="section">
+      <div class="section-label">03 — Uso Proibido</div>
+      <h2>O que não é permitido</h2>
+      <p>É estritamente proibido utilizar o bot para:</p>
+
+      <div class="list">
+        <div class="list-item">
+          <div class="list-item-icon">🚫</div>
+          <span>Spam, flood ou abuso de comandos de forma repetida e intencional</span>
+        </div>
+        <div class="list-item">
+          <div class="list-item-icon">🚫</div>
+          <span>Tentar explorar vulnerabilidades ou contornar limitações do bot</span>
+        </div>
+        <div class="list-item">
+          <div class="list-item-icon">🚫</div>
+          <span>Utilizar o bot para assediar, intimidar ou prejudicar outros utilizadores</span>
+        </div>
+        <div class="list-item">
+          <div class="list-item-icon">🚫</div>
+          <span>Qualquer uso que viole os Termos de Serviço do Discord</span>
+        </div>
+      </div>
+
+      <div class="warning">
+        ⚠️ O incumprimento destas regras pode resultar em sanções decididas pelos <strong>administradores do servidor</strong>, incluindo remoção do acesso ao bot.
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- 4. RESPONSABILIDADES -->
+    <section class="section">
+      <div class="section-label">04 — Responsabilidades</div>
+      <h2>Limitação de responsabilidade</h2>
+      <p>
+        O bot é fornecido <strong>"tal como está"</strong>, sem garantias de disponibilidade contínua
+        ou ausência de erros. O developer não se responsabiliza por:
+      </p>
+
+      <div class="cards">
+        <div class="card">
+          <div class="card-icon">⚡</div>
+          <h3>Interrupções de serviço</h3>
+          <p>O bot pode ficar offline para manutenção ou por instabilidade da plataforma Railway.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🐛</div>
+          <h3>Erros ou bugs</h3>
+          <p>Podem ocorrer comportamentos inesperados. Reporta-os ao developer para correção.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">⚠️</div>
+          <h3>Uso indevido por terceiros</h3>
+          <p>O developer não é responsável pelo uso abusivo feito por outros utilizadores.</p>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- 5. MODERAÇÃO -->
+    <section class="section">
+      <div class="section-label">05 — Moderação</div>
+      <h2>Gestão de abusos</h2>
+      <p>
+        A gestão do comportamento dos utilizadores dentro de cada servidor é da responsabilidade dos
+        <strong style="color:var(--heading)">administradores e moderadores</strong> desse mesmo servidor.
+      </p>
+      <p>
+        O developer reserva o direito de bloquear o acesso ao bot a servidores ou utilizadores que
+        comprometam o funcionamento ou reputação do bot.
+      </p>
+      <div class="highlight">
+        ℹ️ Em caso de abuso grave, podes reportar diretamente ao developer: <strong style="color:var(--accent)">gomezzz#9093</strong>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- 6. ALTERAÇÕES -->
+    <section class="section">
+      <div class="section-label">06 — Alterações</div>
+      <h2>Atualizações aos termos</h2>
+      <p>
+        Estes Termos de Serviço podem ser atualizados a qualquer momento. A data de
+        "Última atualização" no topo deste documento reflete sempre a versão mais recente.
+        A utilização contínua do bot após alterações implica a aceitação dos novos termos.
+      </p>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- 7. CONTACTO -->
+    <section class="section">
+      <div class="section-label">07 — Contacto</div>
+      <h2>Fala connosco</h2>
+      <p>
+        Para questões, sugestões ou reportar problemas relacionados com estes termos ou com o bot,
+        contacta o developer diretamente no Discord:
+      </p>
+      <div class="highlight">
+        💬 <strong style="color:var(--accent)">gomezzz#9093</strong> no Discord
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    Desenvolvido por <strong>gomezzz#9093</strong> · Bot de Discord &nbsp;|&nbsp; © 2026 Todos os direitos reservados
+  </footer>
+
+</body>
+</html>
